@@ -1,0 +1,57 @@
+const express = require("express");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Medavik AutoComment</title>
+      <style>
+        body {
+          background: #101827;
+          color: white;
+          font-family: Arial, sans-serif;
+          text-align: center;
+          padding: 50px 15px;
+        }
+        h1 { color: #65aaff; }
+        .status {
+          background: #1c2b40;
+          padding: 20px;
+          border-radius: 15px;
+          margin: 25px auto;
+          max-width: 350px;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>Medavik AutoComment</h1>
+      <p>VK Comment Assistant</p>
+      <div class="status">
+        <h3>Сервер работает!</h3>
+        <p>Версия 0.1</p>
+        <p>Подключение к VK API: ожидается</p>
+      </div>
+    </body>
+    </html>
+  `);
+});
+
+app.get("/api/status", (req, res) => {
+  res.json({
+    status: "online",
+    version: "0.1",
+    project: "Medavik AutoComment"
+  });
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server started on port ${PORT}`);
+});
